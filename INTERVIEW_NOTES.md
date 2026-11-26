@@ -56,10 +56,12 @@ embed a question with no product or error in it.
 `deskmate/prompts/system_v1.md` is a three-line instruction. `system_v2.md` adds explicit rules: only use numbered
 passages, never invent settings/registry keys, cause-then-numbered-steps format, cite after every step, an exact refusal
 string, flag admin-only steps, and a 150-word limit. Prompts are files, so a change is a reviewable diff, and
-`eval/run_eval.py --prompts v1,v2` measures the effect (see README metrics).
+`eval/run_eval.py --prompts v1,v2` measures the effect. With Qwen2.5-0.5B, v2 raised citation accuracy from 3% to 13% and
+keyword recall from 65% to 67%, and cut in-scope refusals from 7% to 0% (`eval/metrics.json`).
 
 ### 10. How do you control hallucination?
-Four layers: (1) the retrieval confidence gate in `DeskMate.ask()` refuses before the LLM can guess;
+Four layers: (1) the retrieval confidence gate in `DeskMate.ask()` refuses before the LLM can guess (it refused 9 of 10
+off-topic eval questions; in-scope questions scored at least 0.66 cosine and off-topic ones mostly under 0.36, so `MIN_SCORE=0.45`);
 (2) the v2 prompt forbids outside knowledge and requires citations; (3) temperature 0 in every provider;
 (4) evaluation measures groundedness (LLM judge) and citation accuracy so regressions are visible. Refusals turn into a
 ticket instead of a wrong answer.
@@ -84,8 +86,8 @@ via `invoke_model`. Both are fully implemented but were not run in this repo's e
 
 ### 14. Why have both Ollama and a Hugging Face provider?
 Both run open-weight models locally for free. `OllamaProvider` talks to an Ollama server over REST (easiest for users).
-`HFLocalProvider` runs `transformers` in-process — it was used for the evaluation because Ollama could not be installed on
-the build machine. Same interface, so the eval script didn't change.
+`HFLocalProvider` runs `transformers` in-process. I used it for the evaluation (Qwen2.5-0.5B-Instruct, float32 on CPU,
+about 10.6s median per answer) because Ollama could not be installed on the build machine. Same interface, so the eval script didn't change.
 
 ### 15. How did you evaluate the system?
 `eval/run_eval.py` over 30 hand-written questions (`eval/questions.jsonl`), each labelled with the article that answers it
@@ -96,7 +98,8 @@ Providers that can't run are written as "not run". `eval/report.py` renders the 
 
 ### 16. What are the weaknesses of LLM-as-judge here?
 The judge is a small local model, and when it also generated the answers there is self-preference bias. Scores on a
-1–5 scale from a 0.5B model are noisy. That's why I also report deterministic metrics (keyword recall, citation accuracy,
+1–5 scale from a 0.5B model are noisy. In my run it scored even the extractive baseline 4.9/5, so it barely tells answers
+apart. That's why I also report deterministic metrics (keyword recall, citation accuracy,
 retrieval hit-rate). With cloud access I'd use a stronger judge model and spot-check a sample by hand.
 
 ### 17. How is the API designed?
