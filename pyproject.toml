@@ -1,0 +1,18 @@
+[project]
+name = "deskmate"
+version = "1.0.0"
+description = "Microsoft 365 IT-support chatbot: RAG over Microsoft Learn docs"
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 150
+target-version = "py311"
+extend-exclude = [".venv", "data"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["B008"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

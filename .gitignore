@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.pytest_cache/
+.ruff_cache/
+data/index/
+data/tickets.db
+*.db
+test-results/
+docs/screenshots/_raw/
+node_modules/
+.cache/

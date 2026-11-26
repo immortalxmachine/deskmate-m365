@@ -1,0 +1,29 @@
+name: deskmate
+
+services:
+  api:
+    build: .
+    env_file: .env
+    environment:
+      # Reach an Ollama server running on the host machine.
+      OLLAMA_HOST: ${OLLAMA_HOST:-http://host.docker.internal:11434}
+      DATABASE_URL: sqlite:////app/state/tickets.db
+    ports:
+      - "8010:8010"
+    volumes:
+      - tickets:/app/state
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  ui:
+    build: .
+    command: ["streamlit", "run", "ui/app.py", "--server.port", "8510", "--server.address", "0.0.0.0"]
+    environment:
+      API_URL: http://api:8010
+    ports:
+      - "8510:8510"
+    depends_on:
+      - api
+
+volumes:
+  tickets:
