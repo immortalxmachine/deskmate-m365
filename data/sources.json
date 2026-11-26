@@ -1,0 +1,514 @@
+[
+ {
+  "product": "Outlook",
+  "path": "Outlook/classic-outlook-for-windows/authentication/blocked-smart-card-pin-using-outlook.md",
+  "title": "Smart card PIN is blocked when using Outlook",
+  "url": "https://learn.microsoft.com/en-us/troubleshoot/outlook/authentication/blocked-smart-card-pin-using-outlook",
+  "github": "https://github.com/MicrosoftDocs/SupportArticles-docs/blob/main/Outlook/classic-outlook-for-windows/authentication/blocked-smart-card-pin-using-outlook.md",
+  "file": "outlook__blocked-smart-card-pin-using-outlook.md"
+ },
+ {
+  "product": "Outlook",
+  "path": "Outlook/classic-outlook-for-windows/connectivity/connection-issues-mapi-disabled.md",
+  "title": "Connection issues when MAPI is disabled",
+  "url": "https://learn.microsoft.com/en-us/troubleshoot/outlook/connectivity/connection-issues-mapi-disabled",
+  "github": "https://github.com/MicrosoftDocs/SupportArticles-docs/blob/main/Outlook/classic-outlook-for-windows/connectivity/connection-issues-mapi-disabled.md",
+  "file": "outlook__connection-issues-mapi-disabled.md"
+ },
+ {
+  "product": "Outlook",
+  "path": "Outlook/classic-outlook-for-windows/performance/add-ins-are-user-re-enabled-after-being-disabled.md",
+  "title": "Add-ins are user re-enabled after being disabled",
+  "url": "https://learn.microsoft.com/en-us/troubleshoot/outlook/performance/add-ins-are-user-re-enabled-after-being-disabled",
+  "github": "https://github.com/MicrosoftDocs/SupportArticles-docs/blob/main/Outlook/classic-outlook-for-windows/performance/add-ins-are-user-re-enabled-after-being-disabled.md",
+  "file": "outlook__add-ins-are-user-re-enabled-after-being-disabled.md"
+ },
+ {
+  "product": "Outlook",
+  "path": "Outlook/classic-outlook-for-windows/profiles-and-accounts/additional-rss-feeds-appear.md",
+  "title": "Additional RSS feeds in Outlook after sign in to Microsoft 365 on a new computer",
+  "url": "https://learn.microsoft.com/en-us/troubleshoot/outlook/profiles-and-accounts/additional-rss-feeds-appear",
+  "github": "https://github.com/MicrosoftDocs/SupportArticles-docs/blob/main/Outlook/classic-outlook-for-windows/profiles-and-accounts/additional-rss-feeds-appear.md",
+  "file": "outlook__additional-rss-feeds-appear.md"
+ },
+ {
+  "product": "Outlook",
+  "path": "Outlook/classic-outlook-for-windows/synchronization/Groups-dont-synchronize.md",
+  "title": "Microsoft 365 groups don't synchronize in Outlook",
+  "url": "https://learn.microsoft.com/en-us/troubleshoot/outlook/synchronization/Groups-dont-synchronize",
+  "github": "https://github.com/MicrosoftDocs/SupportArticles-docs/blob/main/Outlook/classic-outlook-for-windows/synchronization/Groups-dont-synchronize.md",
+  "file": "outlook__groups-dont-synchronize.md"
+ },
+ {
+  "product": "Outlook",
+  "path": "Outlook/classic-outlook-for-windows/calendaring/calendar-permissions-differences-in-different-versions-of-outlook.md",
+  "title": "Calendar permissions differences",
+  "url": "https://learn.microsoft.com/en-us/troubleshoot/outlook/calendaring/calendar-permissions-differences-in-different-versions-of-outlook",
+  "github": "https://github.com/MicrosoftDocs/SupportArticles-docs/blob/main/Outlook/classic-outlook-for-windows/calendaring/calendar-permissions-differences-in-different-versions-of-outlook.md",
+  "file": "outlook__calendar-permissions-differences-in-different-versions-of-outlook.md"
+ },
+ {
+  "product": "Outlook",
+  "path": "Outlook/classic-outlook-for-windows/email-management/create-modify-client-only-rule-with-error.md",
+  "title": "Error occurs when you create or change client-only rules that apply to messages received from 20 or more people",
+  "url": "https://learn.microsoft.com/en-us/troubleshoot/outlook/email-management/create-modify-client-only-rule-with-error",
+  "github": "https://github.com/MicrosoftDocs/SupportArticles-docs/blob/main/Outlook/classic-outlook-for-windows/email-management/create-modify-client-only-rule-with-error.md",
+  "file": "outlook__create-modify-client-only-rule-with-error.md"
+ },
+ {
+  "product": "Outlook",
+  "path": "Outlook/classic-outlook-for-windows/data-files/cannot-add-pst-or-ost-file-on-non-local-drive.md",
+  "title": "Invalid file name or Access denied error when adding pst or ost file",
+  "url": "https://learn.microsoft.com/en-us/troubleshoot/outlook/data-files/cannot-add-pst-or-ost-file-on-non-local-drive",
+  "github": "https://github.com/MicrosoftDocs/SupportArticles-docs/blob/main/Outlook/classic-outlook-for-windows/data-files/cannot-add-pst-or-ost-file-on-non-local-drive.md",
+  "file": "outlook__cannot-add-pst-or-ost-file-on-non-local-drive.md"
+ },
+ {
+  "product": "Outlook",
+  "path": "Outlook/classic-outlook-for-windows/authentication/continually-prompts-password-office-365.md",
+  "title": "Outlook continually prompts for password when you try to connect to Microsoft 365",
+  "url": "https://learn.microsoft.com/en-us/troubleshoot/outlook/authentication/continually-prompts-password-office-365",
+  "github": "https://github.com/MicrosoftDocs/SupportArticles-docs/blob/main/Outlook/classic-outlook-for-windows/authentication/continually-prompts-password-office-365.md",
+  "file": "outlook__continually-prompts-password-office-365.md"
+ },
+ {
+  "product": "Outlook",
+  "path": "Outlook/classic-outlook-for-windows/connectivity/description-of-the-connection-status-dialog-box.md",
+  "title": "Description of the Connection Status dialog box",
+  "url": "https://learn.microsoft.com/en-us/troubleshoot/outlook/connectivity/description-of-the-connection-status-dialog-box",
+  "github": "https://github.com/MicrosoftDocs/SupportArticles-docs/blob/main/Outlook/classic-outlook-for-windows/connectivity/description-of-the-connection-status-dialog-box.md",
+  "file": "outlook__description-of-the-connection-status-dialog-box.md"
+ },
+ {
+  "product": "Outlook",
+  "path": "Outlook/classic-outlook-for-windows/performance/application-pauses-if-you-have-large-data-file.md",
+  "title": "Application pauses if having large data file",
+  "url": "https://learn.microsoft.com/en-us/troubleshoot/outlook/performance/application-pauses-if-you-have-large-data-file",
+  "github": "https://github.com/MicrosoftDocs/SupportArticles-docs/blob/main/Outlook/classic-outlook-for-windows/performance/application-pauses-if-you-have-large-data-file.md",
+  "file": "outlook__application-pauses-if-you-have-large-data-file.md"
+ },
+ {
+  "product": "Outlook",
+  "path": "Outlook/classic-outlook-for-windows/profiles-and-accounts/cannot-connect-web-service-not-working-migrated-to-office-365.md",
+  "title": "Outlook cannot connect or web services cannot work after migrated to Microsoft 365",
+  "url": "https://learn.microsoft.com/en-us/troubleshoot/outlook/profiles-and-accounts/cannot-connect-web-service-not-working-migrated-to-office-365",
+  "github": "https://github.com/MicrosoftDocs/SupportArticles-docs/blob/main/Outlook/classic-outlook-for-windows/profiles-and-accounts/cannot-connect-web-service-not-working-migrated-to-office-365.md",
+  "file": "outlook__cannot-connect-web-service-not-working-migrated-to-office-365.md"
+ },
+ {
+  "product": "Outlook",
+  "path": "Outlook/classic-outlook-for-windows/synchronization/delete-nonexistent-messages.md",
+  "title": "How to delete nonexistent messages from Microsoft Outlook",
+  "url": "https://learn.microsoft.com/en-us/troubleshoot/outlook/synchronization/delete-nonexistent-messages",
+  "github": "https://github.com/MicrosoftDocs/SupportArticles-docs/blob/main/Outlook/classic-outlook-for-windows/synchronization/delete-nonexistent-messages.md",
+  "file": "outlook__delete-nonexistent-messages.md"
+ },
+ {
+  "product": "Outlook",
+  "path": "Outlook/classic-outlook-for-windows/calendaring/cannot-add-an-internet-calendar.md",
+  "title": "Can't add an Internet calendar",
+  "url": "https://learn.microsoft.com/en-us/troubleshoot/outlook/calendaring/cannot-add-an-internet-calendar",
+  "github": "https://github.com/MicrosoftDocs/SupportArticles-docs/blob/main/Outlook/classic-outlook-for-windows/calendaring/cannot-add-an-internet-calendar.md",
+  "file": "outlook__cannot-add-an-internet-calendar.md"
+ },
+ {
+  "product": "Outlook",
+  "path": "Outlook/classic-outlook-for-windows/email-management/deleted-items-go-to-wrong-folder.md",
+  "title": "Items that are deleted from a shared mailbox go to the wrong folder in Outlook",
+  "url": "https://learn.microsoft.com/en-us/troubleshoot/outlook/email-management/deleted-items-go-to-wrong-folder",
+  "github": "https://github.com/MicrosoftDocs/SupportArticles-docs/blob/main/Outlook/classic-outlook-for-windows/email-management/deleted-items-go-to-wrong-folder.md",
+  "file": "outlook__deleted-items-go-to-wrong-folder.md"
+ },
+ {
+  "product": "Outlook",
+  "path": "Outlook/classic-outlook-for-windows/data-files/cannot-change-the-location-of-ost-file.md",
+  "title": "Cannot change the location of .ost file",
+  "url": "https://learn.microsoft.com/en-us/troubleshoot/outlook/data-files/cannot-change-the-location-of-ost-file",
+  "github": "https://github.com/MicrosoftDocs/SupportArticles-docs/blob/main/Outlook/classic-outlook-for-windows/data-files/cannot-change-the-location-of-ost-file.md",
+  "file": "outlook__cannot-change-the-location-of-ost-file.md"
+ },
+ {
+  "product": "Teams",
+  "path": "Teams/teams-sign-in/resolve-sign-in-errors.md",
+  "title": "Fix Teams sign-in errors",
+  "url": "https://learn.microsoft.com/en-us/troubleshoot/microsoftteams/teams-sign-in/resolve-sign-in-errors",
+  "github": "https://github.com/MicrosoftDocs/SupportArticles-docs/blob/main/Teams/teams-sign-in/resolve-sign-in-errors.md",
+  "file": "teams__resolve-sign-in-errors.md"
+ },
+ {
+  "product": "Teams",
+  "path": "Teams/meetings/external-participants-join-meeting-blocked.md",
+  "title": "External participants (users) are blocked from joining a Teams meeting",
+  "url": "https://learn.microsoft.com/en-us/troubleshoot/microsoftteams/meetings/external-participants-join-meeting-blocked",
+  "github": "https://github.com/MicrosoftDocs/SupportArticles-docs/blob/main/Teams/meetings/external-participants-join-meeting-blocked.md",
+  "file": "teams__external-participants-join-meeting-blocked.md"
+ },
+ {
+  "product": "Teams",
+  "path": "Teams/files/access-files-tab-errors.md",
+  "title": "Can't access the Files tab on a Teams channel",
+  "url": "https://learn.microsoft.com/en-us/troubleshoot/microsoftteams/files/access-files-tab-errors",
+  "github": "https://github.com/MicrosoftDocs/SupportArticles-docs/blob/main/Teams/files/access-files-tab-errors.md",
+  "file": "teams__access-files-tab-errors.md"
+ },
+ {
+  "product": "Teams",
+  "path": "Teams/teams-im-presence/contact-presence-status-unknown.md",
+  "title": "A contact's presence is unknown in Teams",
+  "url": "https://learn.microsoft.com/en-us/troubleshoot/microsoftteams/teams-im-presence/contact-presence-status-unknown",
+  "github": "https://github.com/MicrosoftDocs/SupportArticles-docs/blob/main/Teams/teams-im-presence/contact-presence-status-unknown.md",
+  "file": "teams__contact-presence-status-unknown.md"
+ },
+ {
+  "product": "Teams",
+  "path": "Teams/teams-conferencing/give-control-doesnt-work-sharescreen.md",
+  "title": "Give control doesn't work when you share screen in Teams",
+  "url": "https://learn.microsoft.com/en-us/troubleshoot/microsoftteams/teams-conferencing/give-control-doesnt-work-sharescreen",
+  "github": "https://github.com/MicrosoftDocs/SupportArticles-docs/blob/main/Teams/teams-conferencing/give-control-doesnt-work-sharescreen.md",
+  "file": "teams__give-control-doesnt-work-sharescreen.md"
+ },
+ {
+  "product": "Teams",
+  "path": "Teams/teams-sign-in/sign-in-loop.md",
+  "title": "Teams doesn't load",
+  "url": "https://learn.microsoft.com/en-us/troubleshoot/microsoftteams/teams-sign-in/sign-in-loop",
+  "github": "https://github.com/MicrosoftDocs/SupportArticles-docs/blob/main/Teams/teams-sign-in/sign-in-loop.md",
+  "file": "teams__sign-in-loop.md"
+ },
+ {
+  "product": "Teams",
+  "path": "Teams/meetings/fix-choppy-video.md",
+  "title": "Fix screen sharing video display lag issue in Teams",
+  "url": "https://learn.microsoft.com/en-us/troubleshoot/microsoftteams/meetings/fix-choppy-video",
+  "github": "https://github.com/MicrosoftDocs/SupportArticles-docs/blob/main/Teams/meetings/fix-choppy-video.md",
+  "file": "teams__fix-choppy-video.md"
+ },
+ {
+  "product": "Teams",
+  "path": "Teams/files/cannot-share-files-in-large-chat.md",
+  "title": "Unable to share files in a large group chat or meeting chat",
+  "url": "https://learn.microsoft.com/en-us/troubleshoot/microsoftteams/files/cannot-share-files-in-large-chat",
+  "github": "https://github.com/MicrosoftDocs/SupportArticles-docs/blob/main/Teams/files/cannot-share-files-in-large-chat.md",
+  "file": "teams__cannot-share-files-in-large-chat.md"
+ },
+ {
+  "product": "Teams",
+  "path": "Teams/teams-im-presence/issues-with-presence-in-outlook.md",
+  "title": "User presence status issues in Outlook",
+  "url": "https://learn.microsoft.com/en-us/troubleshoot/microsoftteams/teams-im-presence/issues-with-presence-in-outlook",
+  "github": "https://github.com/MicrosoftDocs/SupportArticles-docs/blob/main/Teams/teams-im-presence/issues-with-presence-in-outlook.md",
+  "file": "teams__issues-with-presence-in-outlook.md"
+ },
+ {
+  "product": "Teams",
+  "path": "Teams/teams-conferencing/organizer-cant-start-teams-meeting.md",
+  "title": "Teams meeting organizer can't start meeting",
+  "url": "https://learn.microsoft.com/en-us/troubleshoot/microsoftteams/teams-conferencing/organizer-cant-start-teams-meeting",
+  "github": "https://github.com/MicrosoftDocs/SupportArticles-docs/blob/main/Teams/teams-conferencing/organizer-cant-start-teams-meeting.md",
+  "file": "teams__organizer-cant-start-teams-meeting.md"
+ },
+ {
+  "product": "Teams",
+  "path": "Teams/teams-sign-in/someone-has-already-setup-teams.md",
+  "title": "Someone has already set up Teams for your organization error in Microsoft Teams",
+  "url": "https://learn.microsoft.com/en-us/troubleshoot/microsoftteams/teams-sign-in/someone-has-already-setup-teams",
+  "github": "https://github.com/MicrosoftDocs/SupportArticles-docs/blob/main/Teams/teams-sign-in/someone-has-already-setup-teams.md",
+  "file": "teams__someone-has-already-setup-teams.md"
+ },
+ {
+  "product": "Teams",
+  "path": "Teams/meetings/issues-with-webinars.md",
+  "title": "Issues with Teams webinars",
+  "url": "https://learn.microsoft.com/en-us/troubleshoot/microsoftteams/meetings/issues-with-webinars",
+  "github": "https://github.com/MicrosoftDocs/SupportArticles-docs/blob/main/Teams/meetings/issues-with-webinars.md",
+  "file": "teams__issues-with-webinars.md"
+ },
+ {
+  "product": "Teams",
+  "path": "Teams/files/cannot-upload-files-or-access-onedrive.md",
+  "title": "Error when uploading files to a Teams chat",
+  "url": "https://learn.microsoft.com/en-us/troubleshoot/microsoftteams/files/cannot-upload-files-or-access-onedrive",
+  "github": "https://github.com/MicrosoftDocs/SupportArticles-docs/blob/main/Teams/files/cannot-upload-files-or-access-onedrive.md",
+  "file": "teams__cannot-upload-files-or-access-onedrive.md"
+ },
+ {
+  "product": "Teams",
+  "path": "Teams/teams-im-presence/messages-unexpectedly-deleted-retention-policy.md",
+  "title": "Messages in Teams and Viva Engage unexpectedly deleted by retention policies",
+  "url": "https://learn.microsoft.com/en-us/troubleshoot/microsoftteams/teams-im-presence/messages-unexpectedly-deleted-retention-policy",
+  "github": "https://github.com/MicrosoftDocs/SupportArticles-docs/blob/main/Teams/teams-im-presence/messages-unexpectedly-deleted-retention-policy.md",
+  "file": "teams__messages-unexpectedly-deleted-retention-policy.md"
+ },
+ {
+  "product": "Teams",
+  "path": "Teams/teams-conferencing/teams-slow-video-meetings-laptops-4k.md",
+  "title": "Teams is slow during video sharing on laptops docked to 4K/UHD monitors",
+  "url": "https://learn.microsoft.com/en-us/troubleshoot/microsoftteams/teams-conferencing/teams-slow-video-meetings-laptops-4k",
+  "github": "https://github.com/MicrosoftDocs/SupportArticles-docs/blob/main/Teams/teams-conferencing/teams-slow-video-meetings-laptops-4k.md",
+  "file": "teams__teams-slow-video-meetings-laptops-4k.md"
+ },
+ {
+  "product": "Teams",
+  "path": "Teams/meetings/known-issues-teams-certified-peripherals.md",
+  "title": "Known issues when you use Teams certified peripherals",
+  "url": "https://learn.microsoft.com/en-us/troubleshoot/microsoftteams/meetings/known-issues-teams-certified-peripherals",
+  "github": "https://github.com/MicrosoftDocs/SupportArticles-docs/blob/main/Teams/meetings/known-issues-teams-certified-peripherals.md",
+  "file": "teams__known-issues-teams-certified-peripherals.md"
+ },
+ {
+  "product": "OneDrive",
+  "path": "SharePoint/OneDrive/sync/cannot-sync-shortcut-folder.md",
+  "title": "Can't sync a shortcut folder with OneDrive",
+  "url": "https://learn.microsoft.com/en-us/troubleshoot/sharepoint/sync/cannot-sync-shortcut-folder",
+  "github": "https://github.com/MicrosoftDocs/SupportArticles-docs/blob/main/SharePoint/OneDrive/sync/cannot-sync-shortcut-folder.md",
+  "file": "onedrive__cannot-sync-shortcut-folder.md"
+ },
+ {
+  "product": "OneDrive",
+  "path": "SharePoint/OneDrive/setup/onedrive-for-business-installation-fails.md",
+  "title": "OneDrive for Business installation fails",
+  "url": "https://learn.microsoft.com/en-us/troubleshoot/sharepoint/setup/onedrive-for-business-installation-fails",
+  "github": "https://github.com/MicrosoftDocs/SupportArticles-docs/blob/main/SharePoint/OneDrive/setup/onedrive-for-business-installation-fails.md",
+  "file": "onedrive__onedrive-for-business-installation-fails.md"
+ },
+ {
+  "product": "OneDrive",
+  "path": "SharePoint/OneDrive/sharing-and-permissions/restore-onedrive-share-settings-office365.md",
+  "title": "How to restore Microsoft 365 admin center Sharing settings for OneDrive",
+  "url": "https://learn.microsoft.com/en-us/troubleshoot/sharepoint/sharing-and-permissions/restore-onedrive-share-settings-office365",
+  "github": "https://github.com/MicrosoftDocs/SupportArticles-docs/blob/main/SharePoint/OneDrive/sharing-and-permissions/restore-onedrive-share-settings-office365.md",
+  "file": "onedrive__restore-onedrive-share-settings-office365.md"
+ },
+ {
+  "product": "OneDrive",
+  "path": "SharePoint/OneDrive/sites/cannot-edit-files-onedrive-license-end.md",
+  "title": "You Can't Edit Your Files Because Your License to Use OneDrive Ended Over a Couple of Months Ago",
+  "url": "https://learn.microsoft.com/en-us/troubleshoot/sharepoint/sites/cannot-edit-files-onedrive-license-end",
+  "github": "https://github.com/MicrosoftDocs/SupportArticles-docs/blob/main/SharePoint/OneDrive/sites/cannot-edit-files-onedrive-license-end.md",
+  "file": "onedrive__cannot-edit-files-onedrive-license-end.md"
+ },
+ {
+  "product": "OneDrive",
+  "path": "SharePoint/OneDrive/sync/copy-files-error-0x8007016a.md",
+  "title": "Error 0x8007016a when copying files in OneDrive",
+  "url": "https://learn.microsoft.com/en-us/troubleshoot/sharepoint/sync/copy-files-error-0x8007016a",
+  "github": "https://github.com/MicrosoftDocs/SupportArticles-docs/blob/main/SharePoint/OneDrive/sync/copy-files-error-0x8007016a.md",
+  "file": "onedrive__copy-files-error-0x8007016a.md"
+ },
+ {
+  "product": "OneDrive",
+  "path": "SharePoint/OneDrive/setup/onedrive-stopped-at-setting-up-screen.md",
+  "title": "OneDrive for Business stopped at Setting up... screen",
+  "url": "https://learn.microsoft.com/en-us/troubleshoot/sharepoint/setup/onedrive-stopped-at-setting-up-screen",
+  "github": "https://github.com/MicrosoftDocs/SupportArticles-docs/blob/main/SharePoint/OneDrive/setup/onedrive-stopped-at-setting-up-screen.md",
+  "file": "onedrive__onedrive-stopped-at-setting-up-screen.md"
+ },
+ {
+  "product": "OneDrive",
+  "path": "SharePoint/OneDrive/sharing-and-permissions/this-item-might-not-exist-error.md",
+  "title": "(This item might not exist or is no longer available) error when using OneDrive",
+  "url": "https://learn.microsoft.com/en-us/troubleshoot/sharepoint/sharing-and-permissions/this-item-might-not-exist-error",
+  "github": "https://github.com/MicrosoftDocs/SupportArticles-docs/blob/main/SharePoint/OneDrive/sharing-and-permissions/this-item-might-not-exist-error.md",
+  "file": "onedrive__this-item-might-not-exist-error.md"
+ },
+ {
+  "product": "OneDrive",
+  "path": "SharePoint/OneDrive/sites/site-storage-quota-exceeded.md",
+  "title": "OneDrive site is read-only because storage quota was exceeded",
+  "url": "https://learn.microsoft.com/en-us/troubleshoot/sharepoint/sites/site-storage-quota-exceeded",
+  "github": "https://github.com/MicrosoftDocs/SupportArticles-docs/blob/main/SharePoint/OneDrive/sites/site-storage-quota-exceeded.md",
+  "file": "onedrive__site-storage-quota-exceeded.md"
+ },
+ {
+  "product": "OneDrive",
+  "path": "SharePoint/OneDrive/sync/delete-onedrive-synced-file-error.md",
+  "title": "Invalid reparse points when deleting OneDrive-synced files locally",
+  "url": "https://learn.microsoft.com/en-us/troubleshoot/sharepoint/sync/delete-onedrive-synced-file-error",
+  "github": "https://github.com/MicrosoftDocs/SupportArticles-docs/blob/main/SharePoint/OneDrive/sync/delete-onedrive-synced-file-error.md",
+  "file": "onedrive__delete-onedrive-synced-file-error.md"
+ },
+ {
+  "product": "OneDrive",
+  "path": "SharePoint/OneDrive/sync/enable-co-authoring-for-onedrive-synced-file.md",
+  "title": "Enable coauthoring for OneDrive-synced files",
+  "url": "https://learn.microsoft.com/en-us/troubleshoot/sharepoint/sync/enable-co-authoring-for-onedrive-synced-file",
+  "github": "https://github.com/MicrosoftDocs/SupportArticles-docs/blob/main/SharePoint/OneDrive/sync/enable-co-authoring-for-onedrive-synced-file.md",
+  "file": "onedrive__enable-co-authoring-for-onedrive-synced-file.md"
+ },
+ {
+  "product": "OneDrive",
+  "path": "SharePoint/OneDrive/sync/error-0x8004de40-in-onedrive.md",
+  "title": "Error Code 0x8004de40 or 0x8004de88 when signing in to OneDrive",
+  "url": "https://learn.microsoft.com/en-us/troubleshoot/sharepoint/sync/error-0x8004de40-in-onedrive",
+  "github": "https://github.com/MicrosoftDocs/SupportArticles-docs/blob/main/SharePoint/OneDrive/sync/error-0x8004de40-in-onedrive.md",
+  "file": "onedrive__error-0x8004de40-in-onedrive.md"
+ },
+ {
+  "product": "OneDrive",
+  "path": "SharePoint/OneDrive/sync/folders-incorrectly-show-status-syncing.md",
+  "title": "OneDrive files or folders incorrectly show as syncing",
+  "url": "https://learn.microsoft.com/en-us/troubleshoot/sharepoint/sync/folders-incorrectly-show-status-syncing",
+  "github": "https://github.com/MicrosoftDocs/SupportArticles-docs/blob/main/SharePoint/OneDrive/sync/folders-incorrectly-show-status-syncing.md",
+  "file": "onedrive__folders-incorrectly-show-status-syncing.md"
+ },
+ {
+  "product": "OneDrive",
+  "path": "SharePoint/OneDrive/sync/fslogix-unsupported-environment-sync-error-vm.md",
+  "title": "OneDrive sync error FSLogix_unsupported_environment on VMs",
+  "url": "https://learn.microsoft.com/en-us/troubleshoot/sharepoint/sync/fslogix-unsupported-environment-sync-error-vm",
+  "github": "https://github.com/MicrosoftDocs/SupportArticles-docs/blob/main/SharePoint/OneDrive/sync/fslogix-unsupported-environment-sync-error-vm.md",
+  "file": "onedrive__fslogix-unsupported-environment-sync-error-vm.md"
+ },
+ {
+  "product": "OneDrive",
+  "path": "SharePoint/OneDrive/sync/install-or-access-onedrive-error-0x80070005.md",
+  "title": "Can't install or access OneDrive with error 0x80070005",
+  "url": "https://learn.microsoft.com/en-us/troubleshoot/sharepoint/sync/install-or-access-onedrive-error-0x80070005",
+  "github": "https://github.com/MicrosoftDocs/SupportArticles-docs/blob/main/SharePoint/OneDrive/sync/install-or-access-onedrive-error-0x80070005.md",
+  "file": "onedrive__install-or-access-onedrive-error-0x80070005.md"
+ },
+ {
+  "product": "OneDrive",
+  "path": "SharePoint/OneDrive/sync/onedrive-for-business-sync-returns-error.md",
+  "title": "We can't connect to the specified SharePoint site",
+  "url": "https://learn.microsoft.com/en-us/troubleshoot/sharepoint/sync/onedrive-for-business-sync-returns-error",
+  "github": "https://github.com/MicrosoftDocs/SupportArticles-docs/blob/main/SharePoint/OneDrive/sync/onedrive-for-business-sync-returns-error.md",
+  "file": "onedrive__onedrive-for-business-sync-returns-error.md"
+ },
+ {
+  "product": "OneDrive",
+  "path": "SharePoint/OneDrive/sync/onedrive-local-folder-name-not-updated.md",
+  "title": "OneDrive local folder name isn't updated with the changed organization name",
+  "url": "https://learn.microsoft.com/en-us/troubleshoot/sharepoint/sync/onedrive-local-folder-name-not-updated",
+  "github": "https://github.com/MicrosoftDocs/SupportArticles-docs/blob/main/SharePoint/OneDrive/sync/onedrive-local-folder-name-not-updated.md",
+  "file": "onedrive__onedrive-local-folder-name-not-updated.md"
+ },
+ {
+  "product": "SharePoint",
+  "path": "SharePoint/SharePointOnline/administration/access-denied-or-need-permission-error-sharepoint-online-or-onedrive-for-business.md",
+  "title": "Access Denied or You need permission errors in SharePoint Online and OneDrive",
+  "url": "https://learn.microsoft.com/en-us/troubleshoot/sharepoint/administration/access-denied-or-need-permission-error-sharepoint-online-or-onedrive-for-business",
+  "github": "https://github.com/MicrosoftDocs/SupportArticles-docs/blob/main/SharePoint/SharePointOnline/administration/access-denied-or-need-permission-error-sharepoint-online-or-onedrive-for-business.md",
+  "file": "sharepoint__access-denied-or-need-permission-error-sharepoint-online-or-onedrive-for-business.md"
+ },
+ {
+  "product": "SharePoint",
+  "path": "SharePoint/SharePointOnline/sharing-and-permissions/access-denied-due-to-org-policies.md",
+  "title": "SharePoint Online or OneDrive for Business access denied due to organizational policies error message",
+  "url": "https://learn.microsoft.com/en-us/troubleshoot/sharepoint/sharing-and-permissions/access-denied-due-to-org-policies",
+  "github": "https://github.com/MicrosoftDocs/SupportArticles-docs/blob/main/SharePoint/SharePointOnline/sharing-and-permissions/access-denied-due-to-org-policies.md",
+  "file": "sharepoint__access-denied-due-to-org-policies.md"
+ },
+ {
+  "product": "SharePoint",
+  "path": "SharePoint/SharePointOnline/sync/synced-file-moved-to-recycle-bin.md",
+  "title": "A file that was synchronized in SharePoint Online or OneDrive is moved to the recycle bin",
+  "url": "https://learn.microsoft.com/en-us/troubleshoot/sharepoint/sync/synced-file-moved-to-recycle-bin",
+  "github": "https://github.com/MicrosoftDocs/SupportArticles-docs/blob/main/SharePoint/SharePointOnline/sync/synced-file-moved-to-recycle-bin.md",
+  "file": "sharepoint__synced-file-moved-to-recycle-bin.md"
+ },
+ {
+  "product": "SharePoint",
+  "path": "SharePoint/SharePointOnline/lists-and-libraries/change-to-how-lists-are-named.md",
+  "title": "Update to default content type setting for new lists in Modern Lists, Teams, and SharePoint",
+  "url": "https://learn.microsoft.com/en-us/troubleshoot/sharepoint/lists-and-libraries/change-to-how-lists-are-named",
+  "github": "https://github.com/MicrosoftDocs/SupportArticles-docs/blob/main/SharePoint/SharePointOnline/lists-and-libraries/change-to-how-lists-are-named.md",
+  "file": "sharepoint__change-to-how-lists-are-named.md"
+ },
+ {
+  "product": "SharePoint",
+  "path": "SharePoint/SharePointOnline/sites/cannot-access-sites-by-using-a-domain.md",
+  "title": "You can't access SharePoint Online sites by using a domain that's configured for full redelegation",
+  "url": "https://learn.microsoft.com/en-us/troubleshoot/sharepoint/sites/cannot-access-sites-by-using-a-domain",
+  "github": "https://github.com/MicrosoftDocs/SupportArticles-docs/blob/main/SharePoint/SharePointOnline/sites/cannot-access-sites-by-using-a-domain.md",
+  "file": "sharepoint__cannot-access-sites-by-using-a-domain.md"
+ },
+ {
+  "product": "SharePoint",
+  "path": "SharePoint/SharePointOnline/search/classic-site-collection-search-usage-reports.md",
+  "title": "Classic site collection search usage reports",
+  "url": "https://learn.microsoft.com/en-us/troubleshoot/sharepoint/search/classic-site-collection-search-usage-reports",
+  "github": "https://github.com/MicrosoftDocs/SupportArticles-docs/blob/main/SharePoint/SharePointOnline/search/classic-site-collection-search-usage-reports.md",
+  "file": "sharepoint__classic-site-collection-search-usage-reports.md"
+ },
+ {
+  "product": "SharePoint",
+  "path": "SharePoint/SharePointOnline/administration/access-to-sharepoint-online-is-monitored.md",
+  "title": "Users are redirected when browsing to a SharePoint or OneDrive site",
+  "url": "https://learn.microsoft.com/en-us/troubleshoot/sharepoint/administration/access-to-sharepoint-online-is-monitored",
+  "github": "https://github.com/MicrosoftDocs/SupportArticles-docs/blob/main/SharePoint/SharePointOnline/administration/access-to-sharepoint-online-is-monitored.md",
+  "file": "sharepoint__access-to-sharepoint-online-is-monitored.md"
+ },
+ {
+  "product": "SharePoint",
+  "path": "SharePoint/SharePointOnline/sharing-and-permissions/cannot-add-external-users-to-content-type.md",
+  "title": "You can't add external users to a SharePoint Online External Content Type in the SharePoint admin center",
+  "url": "https://learn.microsoft.com/en-us/troubleshoot/sharepoint/sharing-and-permissions/cannot-add-external-users-to-content-type",
+  "github": "https://github.com/MicrosoftDocs/SupportArticles-docs/blob/main/SharePoint/SharePointOnline/sharing-and-permissions/cannot-add-external-users-to-content-type.md",
+  "file": "sharepoint__cannot-add-external-users-to-content-type.md"
+ },
+ {
+  "product": "SharePoint",
+  "path": "SharePoint/SharePointOnline/lists-and-libraries/common-sync-issues.md",
+  "title": "Common Issues Syncing SharePoint Lists Offline",
+  "url": "https://learn.microsoft.com/en-us/troubleshoot/sharepoint/lists-and-libraries/common-sync-issues",
+  "github": "https://github.com/MicrosoftDocs/SupportArticles-docs/blob/main/SharePoint/SharePointOnline/lists-and-libraries/common-sync-issues.md",
+  "file": "sharepoint__common-sync-issues.md"
+ },
+ {
+  "product": "SharePoint",
+  "path": "SharePoint/SharePointOnline/sites/cannot-permanently-delete-site.md",
+  "title": "Fix: Can't Delete Microsoft 365 Group Site",
+  "url": "https://learn.microsoft.com/en-us/troubleshoot/sharepoint/sites/cannot-permanently-delete-site",
+  "github": "https://github.com/MicrosoftDocs/SupportArticles-docs/blob/main/SharePoint/SharePointOnline/sites/cannot-permanently-delete-site.md",
+  "file": "sharepoint__cannot-permanently-delete-site.md"
+ },
+ {
+  "product": "SharePoint",
+  "path": "SharePoint/SharePointOnline/search/near-duplicate-items-are-not-listed-in-search-results.md",
+  "title": "Near-duplicate items aren't listed in SharePoint Online or SharePoint Server 2013 on-premises search results",
+  "url": "https://learn.microsoft.com/en-us/troubleshoot/sharepoint/search/near-duplicate-items-are-not-listed-in-search-results",
+  "github": "https://github.com/MicrosoftDocs/SupportArticles-docs/blob/main/SharePoint/SharePointOnline/search/near-duplicate-items-are-not-listed-in-search-results.md",
+  "file": "sharepoint__near-duplicate-items-are-not-listed-in-search-results.md"
+ },
+ {
+  "product": "SharePoint",
+  "path": "SharePoint/SharePointOnline/administration/api-access-does-not-appear.md",
+  "title": "The SharePoint Online Modern admin center does not display (Advanced) and (API access)",
+  "url": "https://learn.microsoft.com/en-us/troubleshoot/sharepoint/administration/api-access-does-not-appear",
+  "github": "https://github.com/MicrosoftDocs/SupportArticles-docs/blob/main/SharePoint/SharePointOnline/administration/api-access-does-not-appear.md",
+  "file": "sharepoint__api-access-does-not-appear.md"
+ },
+ {
+  "product": "SharePoint",
+  "path": "SharePoint/SharePointOnline/sharing-and-permissions/error-403-forbidden.md",
+  "title": "Error 403 Forbidden in OneDrive or SharePoint",
+  "url": "https://learn.microsoft.com/en-us/troubleshoot/sharepoint/sharing-and-permissions/error-403-forbidden",
+  "github": "https://github.com/MicrosoftDocs/SupportArticles-docs/blob/main/SharePoint/SharePointOnline/sharing-and-permissions/error-403-forbidden.md",
+  "file": "sharepoint__error-403-forbidden.md"
+ },
+ {
+  "product": "SharePoint",
+  "path": "SharePoint/SharePointOnline/lists-and-libraries/determine-known-folder-move-eligibility.md",
+  "title": "Determine the Known Folder Move eligibility",
+  "url": "https://learn.microsoft.com/en-us/troubleshoot/sharepoint/lists-and-libraries/determine-known-folder-move-eligibility",
+  "github": "https://github.com/MicrosoftDocs/SupportArticles-docs/blob/main/SharePoint/SharePointOnline/lists-and-libraries/determine-known-folder-move-eligibility.md",
+  "file": "sharepoint__determine-known-folder-move-eligibility.md"
+ },
+ {
+  "product": "SharePoint",
+  "path": "SharePoint/SharePointOnline/sites/cant-schedule-publish.md",
+  "title": "Can't schedule page publishing after changing a content type",
+  "url": "https://learn.microsoft.com/en-us/troubleshoot/sharepoint/sites/cant-schedule-publish",
+  "github": "https://github.com/MicrosoftDocs/SupportArticles-docs/blob/main/SharePoint/SharePointOnline/sites/cant-schedule-publish.md",
+  "file": "sharepoint__cant-schedule-publish.md"
+ },
+ {
+  "product": "SharePoint",
+  "path": "SharePoint/SharePointOnline/search/no-search-results-from-another-language.md",
+  "title": "Search doesn't provide results from another language",
+  "url": "https://learn.microsoft.com/en-us/troubleshoot/sharepoint/search/no-search-results-from-another-language",
+  "github": "https://github.com/MicrosoftDocs/SupportArticles-docs/blob/main/SharePoint/SharePointOnline/search/no-search-results-from-another-language.md",
+  "file": "sharepoint__no-search-results-from-another-language.md"
+ }
+]
