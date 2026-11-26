@@ -59,6 +59,8 @@ for msg in st.session_state.messages:
     with st.chat_message(msg["role"]):
         st.markdown(msg["content"])
         show_citations(msg.get("citations", []))
+        if msg.get("meta"):
+            st.caption(msg["meta"])
 
 # ---- new question -------------------------------------------------------------
 if question := st.chat_input("Describe your Microsoft 365 problem…"):
@@ -74,9 +76,10 @@ if question := st.chat_input("Describe your Microsoft 365 problem…"):
             ).json()
         st.markdown(reply["answer"])
         show_citations(reply["citations"])
-        st.caption(f"top retrieval score {reply['top_score']:.2f} · {reply['latency_ms'] / 1000:.1f}s")
+        meta = f"top retrieval score {reply['top_score']:.2f} · {reply['latency_ms'] / 1000:.1f}s"
+        st.caption(meta)
     st.session_state.messages.append(
-        {"role": "assistant", "content": reply["answer"], "citations": reply["citations"]}
+        {"role": "assistant", "content": reply["answer"], "citations": reply["citations"], "meta": meta}
     )
 
 # ---- escalation -----------------------------------------------------------------

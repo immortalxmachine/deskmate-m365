@@ -17,16 +17,16 @@ RAW = OUT / "_raw"
 UI = "http://localhost:8510"
 API = "http://localhost:8010"
 QUESTION = "Outlook keeps asking for my password and says trying to connect. How do I fix it?"
-FOLLOW_UP = "I tried that and it still keeps prompting. Please raise a ticket."
+FOLLOW_UP = "I already tried that and Outlook still keeps prompting. What else can I do?"
 ANSWER_TIMEOUT = 600_000  # local CPU models can be slow
 
 
 def wait_for_answers(page, count: int) -> None:
-    """Wait until `count` assistant messages are rendered and the spinner is gone."""
+    """Wait until `count` answers are rendered (each answer ends with a 'top retrieval score' caption)."""
     page.wait_for_function(
-        f"document.querySelectorAll('[data-testid=\"stChatMessage\"]').length >= {count}", timeout=ANSWER_TIMEOUT
+        f"[...document.querySelectorAll('p')].filter(p => p.innerText.includes('top retrieval score')).length >= {count}",
+        timeout=ANSWER_TIMEOUT,
     )
-    page.wait_for_selector("[data-testid='stSpinner']", state="detached", timeout=ANSWER_TIMEOUT)
     page.wait_for_timeout(1500)
 
 
@@ -46,13 +46,13 @@ def capture_app() -> None:
         box.click()
         box.type(QUESTION, delay=25)
         box.press("Enter")
-        wait_for_answers(page, 2)
+        wait_for_answers(page, 1)
         page.screenshot(path=str(OUT / "01-chat.png"), full_page=True)
 
         box.click()
         box.type(FOLLOW_UP, delay=25)
         box.press("Enter")
-        wait_for_answers(page, 4)
+        wait_for_answers(page, 2)
         page.get_by_role("button", name="Raise ticket").click()
         page.wait_for_selector("text=created", timeout=ANSWER_TIMEOUT)
         page.wait_for_timeout(1500)
