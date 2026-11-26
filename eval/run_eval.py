@@ -126,21 +126,48 @@ def main() -> None:
     references = {q["expected_file"]: clean_markdown((settings.raw_dir / q["expected_file"]).read_text(encoding="utf-8"))[:3000]
                   for q in questions}
 
-
     # Retrieval metrics only need the embedder + index (provider is irrelevant), so use the mock.
     retrieval = retrieval_metrics(DeskMate(get_provider("mock"), store, embedder, settings), questions)
     print("retrieval:", retrieval)
 
-    runs = []
+    out = Path(args.out)
+    # --merge: start from the runs already saved, so a crashed/slow eval can resume where it stopped.
+    runs = json.loads(out.read_text(encoding="utf-8"))["runs"] if args.merge and out.exists() else []
+    done = {(r["provider"], r.get("prompt")) for r in runs if r["status"] == "ok"}
+
+    def save() -> None:
+        """Write metrics.json after every run so nothing is lost if the process dies."""
+        metrics = {
+            "generated_at": datetime.now(UTC).isoformat(timespec="seconds"),
+            "questions": len(questions),
+            "question_set": "eval/questions.jsonl (hand-written from the source articles)",
+            "out_of_scope_questions": len(out_of_scope),
+            "min_score": settings.min_score,
+            "embedder": embedder.name,
+            "chunks": len(store.chunks),
+            "top_k": settings.top_k,
+            "retrieval": retrieval,
+            "judge": {"provider": args.judge, "model": getattr(judge_provider, "model", None)} if judge_provider
+            else {"provider": args.judge, "status": "not run", "reason": judge_reason},
+            "runs": runs,
+        }
+        out.write_text(json.dumps(metrics, indent=2), encoding="utf-8")
+
     results_dir = EVAL_DIR / "results"
     results_dir.mkdir(exist_ok=True)
     for name in args.providers.split(","):
         provider, reason = try_provider(name, cache)
         if provider is None:
             print(f"[{name}] not run - {reason}")
-            runs.append({"provider": name, "status": "not run", "reason": reason})
+            if not any(r["provider"] == name and r["status"] == "ok" for r in runs):
+                runs = [r for r in runs if r["provider"] != name]
+                runs.append({"provider": name, "status": "not run", "reason": reason})
+            save()
             continue
         for version in args.prompts.split(","):
+            if (name, version) in done:
+                print(f"[{name}/{version}] already in {out.name}, skipping")
+                continue
             bot = DeskMate(provider, store, embedder, settings)
             rows = []
             for i, q in enumerate(questions):
@@ -184,32 +211,13 @@ def main() -> None:
                 "latency_ms_p50": round(statistics.median(latencies), 1),
                 "latency_ms_mean": round(statistics.mean(latencies), 1),
             }
-            runs.append(run)
+            runs = [r for r in runs if not (r["provider"] == name and r.get("prompt") in (version, None))] + [run]
+            save()
             (results_dir / f"{name}_{version}.jsonl").write_text(
                 "\n".join(json.dumps(r, ensure_ascii=False) for r in rows), encoding="utf-8")
             print(run)
 
-    if args.merge and Path(args.out).exists():
-        # Keep earlier results for providers we didn't touch this time (e.g. a slow local model run earlier).
-        rerun = {r["provider"] for r in runs}
-        old = json.loads(Path(args.out).read_text(encoding="utf-8"))["runs"]
-        runs = [r for r in old if r["provider"] not in rerun] + runs
-
-    metrics = {
-        "generated_at": datetime.now(UTC).isoformat(timespec="seconds"),
-        "questions": len(questions),
-        "question_set": "eval/questions.jsonl (hand-written from the source articles)",
-        "out_of_scope_questions": len(out_of_scope),
-        "min_score": settings.min_score,
-        "embedder": embedder.name,
-        "chunks": len(store.chunks),
-        "top_k": settings.top_k,
-        "retrieval": retrieval,
-        "judge": {"provider": args.judge, "model": getattr(judge_provider, "model", None)} if judge_provider
-        else {"provider": args.judge, "status": "not run", "reason": judge_reason},
-        "runs": runs,
-    }
-    Path(args.out).write_text(json.dumps(metrics, indent=2), encoding="utf-8")
+    save()
     print(f"wrote {args.out}")
 
 

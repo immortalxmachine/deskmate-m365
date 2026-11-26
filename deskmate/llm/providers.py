@@ -163,7 +163,7 @@ class HFLocalProvider(LLMProvider):
     """Runs a small open-weights instruct model (default Qwen2.5-0.5B-Instruct) in-process on CPU.
 
     Useful when Ollama isn't installed. Env vars: HF_MODEL, HF_MAX_NEW_TOKENS, HF_DTYPE.
-    bfloat16 halves memory (~1 GB for 0.5B params) at a small speed cost on CPU.
+    float32 (~2 GB RAM) is several times faster on CPU than bfloat16 (~1 GB), which most CPUs emulate.
     """
 
     name = "hf"
@@ -176,7 +176,7 @@ class HFLocalProvider(LLMProvider):
         self.model = os.getenv("HF_MODEL", "Qwen/Qwen2.5-0.5B-Instruct")
         self.max_new_tokens = int(os.getenv("HF_MAX_NEW_TOKENS", "256"))
         self.tokenizer = AutoTokenizer.from_pretrained(self.model)
-        dtype = getattr(torch, os.getenv("HF_DTYPE", "bfloat16"))
+        dtype = getattr(torch, os.getenv("HF_DTYPE", "float32"))
         self.lm = AutoModelForCausalLM.from_pretrained(self.model, dtype=dtype)
         self.lm.eval()
 

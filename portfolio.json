@@ -1,0 +1,15 @@
+{
+  "name": "DeskMate",
+  "title": "DeskMate: Microsoft 365 IT-support chatbot",
+  "description": "RAG chatbot over 64 Microsoft Learn troubleshooting articles (Outlook, Teams, OneDrive, SharePoint) with cited answers, a retrieval confidence gate, LLM-filled support tickets, versioned prompts and an evaluation harness. Pluggable providers: Azure AI Foundry, Amazon Bedrock, Ollama, Hugging Face transformers.",
+  "repo": "https://github.com/immortalxmachine/deskmate-m365",
+  "tech": ["Python", "FastAPI", "Streamlit", "LangChain text splitters", "FAISS", "sentence-transformers", "Hugging Face transformers", "Azure AI Foundry", "Amazon Bedrock", "Ollama", "Pydantic", "SQLAlchemy", "SQLite", "pytest", "ruff", "Docker", "GitHub Actions", "Playwright"],
+  "images": [
+    "docs/screenshots/demo.gif",
+    "docs/screenshots/01-chat.png",
+    "docs/screenshots/02-ticket.png",
+    "docs/screenshots/03-api-docs.png",
+    "docs/screenshots/04-eval.png",
+    "docs/screenshots/05-ci.png"
+  ]
+}
