@@ -109,9 +109,16 @@ def main() -> None:
     parser.add_argument("--judge", default="hf", help="provider used as LLM judge ('none' to skip)")
     parser.add_argument("--limit", type=int, default=None)
     parser.add_argument("--out", default=str(EVAL_DIR / "metrics.json"))
+    parser.add_argument("--merge", action="store_true", help="keep runs already in --out for providers not re-run")
     args = parser.parse_args()
 
     settings = get_settings()
+    # Build LLM providers *before* the embedder: on low-memory machines loading the big model first
+    # avoids Windows "paging file too small" errors.
+    cache: dict = {}
+    judge_provider, judge_reason = (None, "disabled") if args.judge == "none" else try_provider(args.judge, cache)
+    for name in args.providers.split(","):
+        try_provider(name, cache)
     embedder = get_embedder(settings)
     store = VectorStore.load(settings.index_dir) if (settings.index_dir / "index.faiss").exists() else build_index(settings, embedder)
     questions = load_questions(limit=args.limit)
@@ -119,8 +126,6 @@ def main() -> None:
     references = {q["expected_file"]: clean_markdown((settings.raw_dir / q["expected_file"]).read_text(encoding="utf-8"))[:3000]
                   for q in questions}
 
-    cache: dict = {}
-    judge_provider, judge_reason = (None, "disabled") if args.judge == "none" else try_provider(args.judge, cache)
 
     # Retrieval metrics only need the embedder + index (provider is irrelevant), so use the mock.
     retrieval = retrieval_metrics(DeskMate(get_provider("mock"), store, embedder, settings), questions)
@@ -174,6 +179,7 @@ def main() -> None:
                 "judge_correctness": round(statistics.mean(j["correctness"] for j in judged), 2) if judged else None,
                 "judge_groundedness": round(statistics.mean(j["groundedness"] for j in judged), 2) if judged else None,
                 "judged_n": len(judged),
+                "judge_model": getattr(judge_provider, "model", None),
                 "out_of_scope_refusal_rate": round(sum(oos_refused) / len(oos_refused), 3) if oos_refused else None,
                 "latency_ms_p50": round(statistics.median(latencies), 1),
                 "latency_ms_mean": round(statistics.mean(latencies), 1),
@@ -182,6 +188,12 @@ def main() -> None:
             (results_dir / f"{name}_{version}.jsonl").write_text(
                 "\n".join(json.dumps(r, ensure_ascii=False) for r in rows), encoding="utf-8")
             print(run)
+
+    if args.merge and Path(args.out).exists():
+        # Keep earlier results for providers we didn't touch this time (e.g. a slow local model run earlier).
+        rerun = {r["provider"] for r in runs}
+        old = json.loads(Path(args.out).read_text(encoding="utf-8"))["runs"]
+        runs = [r for r in old if r["provider"] not in rerun] + runs
 
     metrics = {
         "generated_at": datetime.now(UTC).isoformat(timespec="seconds"),
