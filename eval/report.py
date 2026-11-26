@@ -28,7 +28,8 @@ def markdown_table(metrics: dict) -> str:
         "| Out-of-scope refused | p50 latency |",
         "|---|---|---|---|---|---|---|---|---|---|",
     ]
-    for r in metrics["runs"]:
+    ok_first = sorted(metrics["runs"], key=lambda r: (r["status"] != "ok", r["provider"], r.get("prompt") or ""))
+    for r in ok_first:
         if r["status"] != "ok":
             lines.append(f"| {r['provider']} | — | — | not run | not run | not run | not run | not run | not run | not run |")
             continue
@@ -41,7 +42,7 @@ def markdown_table(metrics: dict) -> str:
 
 
 def chart(metrics: dict) -> None:
-    runs = [r for r in metrics["runs"] if r["status"] == "ok"]
+    runs = sorted((r for r in metrics["runs"] if r["status"] == "ok"), key=lambda r: (r["provider"], r["prompt"]))
     labels = [f"{r['provider']}\n{r['prompt']}" for r in runs]
     series = {
         "keyword recall": [r["keyword_recall"] for r in runs],
@@ -58,7 +59,7 @@ def chart(metrics: dict) -> None:
     ax.set_xticks([x + width * (len(series) - 1) / 2 for x in range(len(runs))], labels)
     ax.set_ylim(0, 1.05)
     ax.set_title(f"Answer quality ({metrics['questions']} hand-written questions)")
-    ax.legend(fontsize=8, loc="upper left", ncols=2, frameon=False)
+    ax.legend(fontsize=8, loc="upper center", bbox_to_anchor=(0.5, -0.14), ncols=4, frameon=False)
     ax.spines[["top", "right"]].set_visible(False)
 
     ret = metrics["retrieval"]
@@ -76,6 +77,8 @@ def chart(metrics: dict) -> None:
 
 if __name__ == "__main__":
     data = json.loads(METRICS.read_text(encoding="utf-8"))
-    print(markdown_table(data))
+    table = markdown_table(data)
+    (ROOT / "eval" / "metrics_table.md").write_text(table + "\n", encoding="utf-8")
+    print(table)
     chart(data)
     print(f"chart -> {CHART}")

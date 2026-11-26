@@ -1,0 +1,105 @@
+{
+  "generated_at": "2026-11-26T18:59:18+00:00",
+  "questions": 30,
+  "question_set": "eval/questions.jsonl (hand-written from the source articles)",
+  "out_of_scope_questions": 10,
+  "min_score": 0.45,
+  "embedder": "sentence-transformers/all-MiniLM-L6-v2",
+  "chunks": 419,
+  "top_k": 4,
+  "retrieval": {
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "hit@5": 1.0,
+    "mrr": 1.0
+  },
+  "judge": {
+    "provider": "hf",
+    "model": "Qwen/Qwen2.5-0.5B-Instruct"
+  },
+  "runs": [
+    {
+      "provider": "hf",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "prompt": "v1",
+      "status": "ok",
+      "n": 30,
+      "keyword_recall": 0.65,
+      "citation_accuracy": 0.033,
+      "refusal_rate": 0.067,
+      "judge_correctness": 4.85,
+      "judge_groundedness": 4.96,
+      "judged_n": 26,
+      "judge_model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "out_of_scope_refusal_rate": 1.0,
+      "latency_ms_p50": 11917.4,
+      "latency_ms_mean": 12781.2
+    },
+    {
+      "provider": "mock",
+      "model": "mock-extractive",
+      "prompt": "v1",
+      "status": "ok",
+      "n": 30,
+      "keyword_recall": 0.417,
+      "citation_accuracy": 1.0,
+      "refusal_rate": 0.0,
+      "judge_correctness": 4.92,
+      "judge_groundedness": 4.83,
+      "judged_n": 24,
+      "judge_model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "out_of_scope_refusal_rate": 0.9,
+      "latency_ms_p50": 60.3,
+      "latency_ms_mean": 54.6
+    },
+    {
+      "provider": "mock",
+      "model": "mock-extractive",
+      "prompt": "v2",
+      "status": "ok",
+      "n": 30,
+      "keyword_recall": 0.417,
+      "citation_accuracy": 1.0,
+      "refusal_rate": 0.0,
+      "judge_correctness": 4.92,
+      "judge_groundedness": 4.83,
+      "judged_n": 24,
+      "judge_model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "out_of_scope_refusal_rate": 0.9,
+      "latency_ms_p50": 23.1,
+      "latency_ms_mean": 24.1
+    },
+    {
+      "provider": "hf",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "prompt": "v2",
+      "status": "ok",
+      "n": 30,
+      "keyword_recall": 0.667,
+      "citation_accuracy": 0.133,
+      "refusal_rate": 0.0,
+      "judge_correctness": 4.93,
+      "judge_groundedness": 4.96,
+      "judged_n": 27,
+      "judge_model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "out_of_scope_refusal_rate": 0.9,
+      "latency_ms_p50": 10616.8,
+      "latency_ms_mean": 11777.9
+    },
+    {
+      "provider": "ollama",
+      "status": "not run",
+      "reason": "ConnectionError: HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/tags (Caused by NewConnectionError"
+    },
+    {
+      "provider": "azure",
+      "status": "not run",
+      "reason": "KeyError: 'AZURE_OPENAI_DEPLOYMENT'"
+    },
+    {
+      "provider": "bedrock",
+      "status": "not run",
+      "reason": "RuntimeError: no AWS credentials configured"
+    }
+  ]
+}
