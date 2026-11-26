@@ -96,6 +96,11 @@ def try_provider(name: str, cache: dict):
             import requests
 
             requests.get(f"{provider.host}/api/tags", timeout=3).raise_for_status()
+        if name == "bedrock":  # boto3 builds a client without credentials and only fails on the first call
+            import boto3
+
+            if boto3.Session().get_credentials() is None:
+                raise RuntimeError("no AWS credentials configured")
         cache[name] = provider
         return provider, None
     except Exception as error:  # missing env var, missing package, server down...
@@ -110,6 +115,7 @@ def main() -> None:
     parser.add_argument("--limit", type=int, default=None)
     parser.add_argument("--out", default=str(EVAL_DIR / "metrics.json"))
     parser.add_argument("--merge", action="store_true", help="keep runs already in --out for providers not re-run")
+    parser.add_argument("--rejudge", action="store_true", help="only score saved answers that have no judge verdict yet")
     args = parser.parse_args()
 
     settings = get_settings()
@@ -132,7 +138,8 @@ def main() -> None:
 
     out = Path(args.out)
     # --merge: start from the runs already saved, so a crashed/slow eval can resume where it stopped.
-    runs = json.loads(out.read_text(encoding="utf-8"))["runs"] if args.merge and out.exists() else []
+    previous = json.loads(out.read_text(encoding="utf-8")) if args.merge and out.exists() else {}
+    runs = previous.get("runs", [])
     done = {(r["provider"], r.get("prompt")) for r in runs if r["status"] == "ok"}
 
     def save() -> None:
@@ -148,13 +155,39 @@ def main() -> None:
             "top_k": settings.top_k,
             "retrieval": retrieval,
             "judge": {"provider": args.judge, "model": getattr(judge_provider, "model", None)} if judge_provider
-            else {"provider": args.judge, "status": "not run", "reason": judge_reason},
+            else previous.get("judge") or {"provider": args.judge, "status": "not run", "reason": judge_reason},
             "runs": runs,
         }
         out.write_text(json.dumps(metrics, indent=2), encoding="utf-8")
 
     results_dir = EVAL_DIR / "results"
     results_dir.mkdir(exist_ok=True)
+
+    if args.rejudge:
+        # Judge any saved answers that have no score yet (e.g. the judge failed to load in a crashed attempt),
+        # writing back after every answer so progress survives a crash.
+        if judge_provider is None:
+            raise SystemExit(f"judge not available: {judge_reason}")
+        questions_by_id = {q["id"]: q for q in questions}
+        for run in [r for r in runs if r["status"] == "ok"]:
+            path = results_dir / f"{run['provider']}_{run['prompt']}.jsonl"
+            rows = [json.loads(x) for x in path.read_text(encoding="utf-8").splitlines()]
+            for row in rows:
+                if row.get("judge") is None and "judge_attempted" not in row:
+                    q = questions_by_id[row["id"]]
+                    row["judge"] = judge(judge_provider, q["question"], references[q["expected_file"]], row["answer"])
+                    row["judge_attempted"] = True  # unparsable verdicts stay None and are not retried
+                    path.write_text("\n".join(json.dumps(r, ensure_ascii=False) for r in rows), encoding="utf-8")
+                    print(f"[rejudge {run['provider']}/{run['prompt']}] {row['id']} -> {row['judge']}", flush=True)
+            judged = [r["judge"] for r in rows if r.get("judge")]
+            run["judge_correctness"] = round(statistics.mean(j["correctness"] for j in judged), 2) if judged else None
+            run["judge_groundedness"] = round(statistics.mean(j["groundedness"] for j in judged), 2) if judged else None
+            run["judged_n"] = len(judged)
+            run["judge_model"] = judge_provider.model
+            save()
+        print(f"wrote {args.out}")
+        return
+
     for name in args.providers.split(","):
         provider, reason = try_provider(name, cache)
         if provider is None:
