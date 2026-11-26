@@ -169,8 +169,13 @@ def main() -> None:
                 print(f"[{name}/{version}] already in {out.name}, skipping")
                 continue
             bot = DeskMate(provider, store, embedder, settings)
-            rows = []
+            # Per-question checkpoint: answers already in the .partial file are not recomputed after a crash.
+            partial = results_dir / f"{name}_{version}.partial.jsonl"
+            rows = [json.loads(x) for x in partial.read_text(encoding="utf-8").splitlines()] if partial.exists() else []
+            finished = {r["id"] for r in rows}
             for i, q in enumerate(questions):
+                if q["id"] in finished:
+                    continue
                 hits = bot.retrieve(q["question"])  # same hits the chain will use (deterministic)
                 start = time.perf_counter()
                 result = bot.ask(q["question"], session_id=f"eval-{q['id']}", prompt_version=version)
@@ -186,6 +191,8 @@ def main() -> None:
                 if judge_provider is not None:
                     row["judge"] = judge(judge_provider, q["question"], references[q["expected_file"]], result.answer)
                 rows.append(row)
+                with partial.open("a", encoding="utf-8") as f:
+                    f.write(json.dumps(row, ensure_ascii=False) + "\n")
                 print(f"[{name}/{version}] {i + 1}/{len(questions)} {latency / 1000:.1f}s kw={row['keyword_recall']:.2f}", flush=True)
 
             # Out-of-scope questions: the correct behaviour is to refuse and offer a ticket.
@@ -215,6 +222,7 @@ def main() -> None:
             save()
             (results_dir / f"{name}_{version}.jsonl").write_text(
                 "\n".join(json.dumps(r, ensure_ascii=False) for r in rows), encoding="utf-8")
+            partial.unlink()  # the complete results file replaces the checkpoint
             print(run)
 
     save()
