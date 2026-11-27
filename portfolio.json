@@ -1,15 +1,18 @@
 {
-  "name": "DeskMate",
-  "title": "DeskMate: Microsoft 365 IT-support chatbot",
-  "description": "RAG chatbot over 64 Microsoft Learn troubleshooting articles (Outlook, Teams, OneDrive, SharePoint) with cited answers, a retrieval confidence gate, LLM-filled support tickets, versioned prompts and an evaluation harness. Pluggable providers: Azure AI Foundry, Amazon Bedrock, Ollama, Hugging Face transformers.",
-  "repo": "https://github.com/immortalxmachine/deskmate-m365",
-  "tech": ["Python", "FastAPI", "Streamlit", "LangChain text splitters", "FAISS", "sentence-transformers", "Hugging Face transformers", "Azure AI Foundry", "Amazon Bedrock", "Ollama", "Pydantic", "SQLAlchemy", "SQLite", "pytest", "ruff", "Docker", "GitHub Actions", "Playwright"],
-  "images": [
-    "docs/screenshots/demo.gif",
-    "docs/screenshots/01-chat.png",
-    "docs/screenshots/02-ticket.png",
-    "docs/screenshots/03-api-docs.png",
-    "docs/screenshots/04-eval.png",
-    "docs/screenshots/05-ci.png"
-  ]
+  "title": "DeskMate M365",
+  "tagline": "Microsoft 365 IT-support RAG chatbot with multi-LLM providers",
+  "category": "GenAI",
+  "highlights": [
+    "Microsoft 365 IT-support RAG chatbot (FastAPI, Streamlit, FAISS) over 64 Microsoft Learn articles, reaching 100% retrieval hit@1 on 30 questions.",
+    "One LLM interface for Azure AI Foundry, Amazon Bedrock, Ollama and Hugging Face models, switchable by env var and covered by 33 offline tests.",
+    "Retrieval confidence gate refusing 9/10 off-topic questions before any LLM call; prompt v2 raised citation accuracy from 3% to 13%."
+  ],
+  "metrics": [
+    { "label": "Retrieval hit@1", "value": "100%" },
+    { "label": "MS Learn docs", "value": "64" },
+    { "label": "Offline tests", "value": "33" }
+  ],
+  "demo": null,
+  "featured": true,
+  "order": 9
 }
